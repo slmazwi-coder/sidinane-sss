@@ -1,0 +1,7 @@
+{
+  "name": "Sidinane Senior Secondary School",
+  "description": "Sidinane S.S.S. is a public comprehensive secondary school located in Mount Fletcher, Joe Gqabi District, Eastern Cape.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
