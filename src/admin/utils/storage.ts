@@ -319,7 +319,7 @@ const defaultAbout: AboutInfo = {
     'Founded in 1995, the school serves over 1,300 learners with more than 50 dedicated educators across Grades 10–12.',
     'Parents and guardians are encouraged to engage with the school through meetings, events, and ongoing learner support.',
   ],
-  principalName: 'Mr. B.V. Sikhunyana',
+  principalName: 'Mr Mavuma',
   principalTitle: 'Principal',
   principalMessage: [
     'Welcome to Sidinane Senior Secondary School. We are committed to providing a safe, inclusive and stimulating environment that enables every learner to reach their full potential.',

@@ -79,7 +79,7 @@ export const About = () => {
                     <span className="text-4xl font-bold text-white/60">BVS</span>
                   </div>
                 </div>
-                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr. B.V. Sikhunyana</h3>
+                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr Mavuma</h3>
                 <p className="text-sm font-semibold mt-1 text-center" style={{ color: '#5BC0EB' }}>Principal</p>
                 <div className="w-10 h-0.5 mt-4 rounded-full opacity-60" style={{ backgroundColor: '#5BC0EB' }} />
               </div>
