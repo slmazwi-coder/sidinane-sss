@@ -10,7 +10,7 @@ interface StaffMember {
 }
 
 const staffData: StaffMember[] = [
-  { name: 'Mr. B.V. Sikhunyana', position: 'Principal', category: 'Leadership' },
+  { name: 'Mr Mavuma', position: 'Principal', category: 'Leadership' },
   { name: 'Staff Member', position: 'Deputy Principal', category: 'Leadership' },
   { name: 'Educator', position: 'Head of Department — Languages', category: 'Departmental Heads', subject: 'Languages' },
   { name: 'Educator', position: 'Head of Department — Sciences & Agriculture', category: 'Departmental Heads', subject: 'Agricultural Sciences' },

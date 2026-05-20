@@ -7,7 +7,7 @@ Official website for **Sidinane Senior Secondary School** (Sidinane S.S.S.) — 
 - **Location**: Xaxazana Village, Mount Fletcher, 4770, Eastern Cape
 - **District**: Joe Gqabi / Ukhahlamba District Municipality
 - **Municipality**: Elundini Local Municipality
-- **Principal**: Mr. B.V. Sikhunyana
+- **Principal**: Mr Mavuma
 - **Motto**: "Success Thru Education"
 - **EMIS Number**: 200501098
 - **Grades**: 10–12 (FET Phase)
