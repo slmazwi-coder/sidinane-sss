@@ -41,14 +41,18 @@ export type LearnerContact = {
 export type LearnerParticulars = {
   initials?: string;
   otherNames?: string;
+  nickName?: string;
   identificationNumber?: string; // ID / Passport
   citizenship?: string;
   race?: string;
   homeLanguage?: string;
+  preferredLanguageOfInstruction?: string;
   physicalAddress?: string;
   citySuburb?: string;
   postalCode?: string;
-  isBoarder?: 'Yes' | 'No';
+  province?: string;
+  countryOfResidence?: string;
+  isBoarder?: string;
   modeOfTransport?: string;
   deceasedParent?: 'Mother' | 'Father' | 'Both' | 'None';
   religion?: string;
@@ -80,6 +84,7 @@ export type LearnerMedicalInfo = {
 
 export type SiblingInfo = {
   numberOfOtherChildrenAtSchool?: string;
+  positionInFamily?: string;
   siblings?: Array<{ name: string; grade: string; positionInFamily?: string }>;
 };
 

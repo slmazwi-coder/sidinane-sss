@@ -50,6 +50,13 @@ export const Contact = () => {
                     <p className="text-sm text-gray-500">Closed on weekends and public holidays</p>
                   </div>
                 </div>
+                <div className="flex items-start gap-3 text-gray-700">
+                  <Mail className="shrink-0 mt-0.5 text-school-blue" size={20} />
+                  <div>
+                    <p className="font-semibold">Email</p>
+                    <p className="text-sm text-gray-500">principal.200501098@ecschools.org.za</p>
+                  </div>
+                </div>
               </div>
             </div>
 
