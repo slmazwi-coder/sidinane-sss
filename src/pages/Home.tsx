@@ -56,7 +56,7 @@ export const Home = () => {
       {/* Stats */}
       <section className="py-12 bg-gray-50 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 mt-12">
         <h2 className="section-title">Learner Numbers</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {stats.map((stat, i) => (
             <motion.div
               key={i}
@@ -64,14 +64,14 @@ export const Home = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.3 }}
-              className="bg-white p-8 rounded-2xl shadow-xl flex items-center gap-6 border-b-4 border-school-blue"
+              className="bg-white p-4 md:p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-center justify-center md:justify-start gap-3 md:gap-4 border-b-4 border-school-blue text-center md:text-left min-w-0"
             >
-              <div className="p-4 bg-blue-50 rounded-xl text-school-blue">
-                <stat.icon size={32} />
+              <div className="p-2.5 md:p-3.5 bg-blue-50 rounded-xl text-school-blue shrink-0">
+                <stat.icon className="w-6 h-6 md:w-8 md:h-8" />
               </div>
-              <div>
-                <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-                <p className="text-gray-500 font-medium">{stat.label}</p>
+              <div className="min-w-0 overflow-hidden">
+                <p className="text-xl md:text-3xl font-bold text-gray-900 break-words">{stat.value}</p>
+                <p className="text-xs md:text-sm text-gray-500 font-medium break-words leading-tight">{stat.label}</p>
               </div>
             </motion.div>
           ))}
