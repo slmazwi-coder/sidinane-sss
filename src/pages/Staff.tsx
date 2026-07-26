@@ -9,20 +9,71 @@ interface StaffMember {
   image?: string;
 }
 
+// 63 staff members generated from LIST_OF_STAFF.xls
 const staffData: StaffMember[] = [
-  { name: 'Mr Mavuma', position: 'Principal', category: 'Leadership' },
-  { name: 'Staff Member', position: 'Deputy Principal', category: 'Leadership' },
-  { name: 'Educator', position: 'Head of Department — Languages', category: 'Departmental Heads', subject: 'Languages' },
-  { name: 'Educator', position: 'Head of Department — Sciences & Agriculture', category: 'Departmental Heads', subject: 'Agricultural Sciences' },
-  { name: 'Educator', position: 'Head of Department — Commerce', category: 'Departmental Heads', subject: 'Commerce' },
-  { name: 'Educator', position: 'Head of Department — Technical', category: 'Departmental Heads', subject: 'Technical' },
-  { name: 'Ms. Mvinjelwa', position: 'Educator', subject: 'Life Orientation', category: 'Class Teachers' },
-  { name: 'Educator', position: 'Class Teacher — Grade 10', subject: 'Mathematics', category: 'Class Teachers' },
-  { name: 'Educator', position: 'Class Teacher — Grade 11', subject: 'Accounting', category: 'Class Teachers' },
-  { name: 'Educator', position: 'Class Teacher — Grade 12', subject: 'English FAL', category: 'Class Teachers' },
-  { name: 'Staff Member', position: 'School Administrator', category: 'Support Staff' },
-  { name: 'Staff Member', position: 'Learner Support Agent', category: 'Support Staff' },
-  { name: 'Staff Member', position: 'General Worker', category: 'Support Staff' },
+  { name: 'Wongalethu Busika', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Xolani Dontsa', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Lebohang Cressentia Giyose', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Getrude Jozi', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Ms Lefora NO', position: 'Head of Department', category: 'Departmental Heads' },
+  { name: 'Makgala Mabusetsa', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Mthandeni Allworth Magadla', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Alexius Vuyisile Magudu', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Bomikazi Majikijela', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Thandinkosi Majikijela', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Motlalepula Makae', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Mr Manjeya SD', position: 'Head of Department', category: 'Departmental Heads' },
+  { name: 'Reanetse Maumo', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Mr Mavuma LG', position: 'Principal', category: 'Leadership' },
+  { name: 'Ayanda Ntandokazi Mbobo', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Nobahle Mdleleni', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Ntombifuthi Rose Mehlomakulu', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Thobekani Menyelwa', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Ndumiso Mgedezi', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Brilliantine Sthabiso Nomambo Mkhize', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Mr Mlamleli PM', position: 'Deputy Principal', category: 'Leadership' },
+  { name: 'Esona Fundiswa Mlengane', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Nontlantla Mlumbi', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Nthabeleng Enestina Molefe', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Nthoesele Caroline Molefe', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Ms Morai M', position: 'Head of Department', category: 'Departmental Heads' },
+  { name: 'Asanda Mpohlo', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Anatholia Nomakhwezi Mvinjelwa', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Nondumo Ndabokutya', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Tshepang Ned', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Nosindiso Ngcobo', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Aphiwe Knowledge Nodada', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Alfred Mncedisi Nondabula', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Mr Ntlou L', position: 'Head of Department', category: 'Departmental Heads' },
+  { name: 'Busisiwe Ntswabu', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Bulelani Nyondlo', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Mrs Pakkies NP', position: 'Head of Department', category: 'Departmental Heads' },
+  { name: 'Busiswa Sempu', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Kanetso Justice Sethathi', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Sisipho Sicwebu', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Goodness Limpho Siyotula', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Aphinda Sonjeke', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Unathi Spambo', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Matshiliso Mariam Tsuputse', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Nozuko Elizabeth Valashiya', position: 'Educator', category: 'Class Teachers' },
+  { name: 'Mrs Wambi N', position: 'Deputy Principal', category: 'Leadership' },
+  { name: 'Noqhamasande Dlaza', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Ongezwa Gonxo', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Khauhelo Maxwell Heisi', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Thato Lairi', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Mpadiseng Lepita', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Babongile Mabingisa', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Lulama Silungisele Mdletye', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Tsokolo Mini', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Leomile Mohlomi', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Tenneth Sicelo Msolo', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Asavela Mthi', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Mandisa Brenda Nqabeni', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Nophikolomzi Eunice Sibizo', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Tholakele Sibizo', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Thuliswa Sicwebu', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Refiwe Thelejane', position: 'Support Staff', category: 'Support Staff' },
+  { name: 'Mohau Tholo', position: 'Support Staff', category: 'Support Staff' },
 ];
 
 const categories = ['Leadership', 'Departmental Heads', 'Class Teachers', 'Support Staff'];
@@ -54,7 +105,7 @@ export const Staff = () => {
         <div className="text-center mb-10">
           <h1 className="text-4xl font-extrabold tracking-tight mb-3 text-school-blue">Our Staff</h1>
           <p className="text-gray-500 max-w-xl mx-auto">Meet the dedicated educators and support staff who make Sidinane S.S.S. thrive every day.</p>
-          <p className="text-sm text-gray-400 mt-2 italic">Staff details will be updated by school administration.</p>
+          <p className="text-sm text-gray-400 mt-2 italic">Updated with the 2026 HR staff list.</p>
         </div>
 
         {/* Category tabs */}

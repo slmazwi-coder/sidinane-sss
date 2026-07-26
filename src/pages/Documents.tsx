@@ -38,7 +38,46 @@ export const Documents = () => {
     <div className="py-16 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="section-title">Student Documents & Resources</h1>
-        
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <a
+            href="/assets/documents/application_form.pdf"
+            download
+            className="card group block"
+          >
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-green-50 text-school-blue rounded-xl group-hover:bg-school-blue group-hover:text-white transition-colors">
+                <FileText size={24} />
+              </div>
+              <div className="flex-grow">
+                <h3 className="font-bold text-gray-800 mb-1">Application for Admission</h3>
+                <p className="text-sm text-gray-500 mb-4">School form • PDF</p>
+                <span className="flex items-center gap-2 text-school-blue font-bold hover:underline">
+                  <Download size={16} /> Download
+                </span>
+              </div>
+            </div>
+          </a>
+          <a
+            href="/assets/documents/LIST_OF_STAFF.xls"
+            download
+            className="card group block"
+          >
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-green-50 text-school-blue rounded-xl group-hover:bg-school-blue group-hover:text-white transition-colors">
+                <FileText size={24} />
+              </div>
+              <div className="flex-grow">
+                <h3 className="font-bold text-gray-800 mb-1">Staff List</h3>
+                <p className="text-sm text-gray-500 mb-4">HR list • XLS</p>
+                <span className="flex items-center gap-2 text-school-blue font-bold hover:underline">
+                  <Download size={16} /> Download
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+
         <div className="bg-white rounded-2xl shadow-sm p-8 mb-12">
           <div className="flex flex-col md:flex-row gap-6 items-center justify-between">
             <div className="flex flex-wrap gap-2">

@@ -25,7 +25,7 @@ export const About = () => {
             </div>
             <div className="space-y-4 text-gray-600 leading-relaxed text-base">
               <p>Sidinane Senior Secondary School, fondly known as Sidinane S.S.S., is a proudly public, no-fee comprehensive high school situated in the Xaxazana Village area of Mount Fletcher (Matatiele), in the Eastern Cape province of South Africa. Founded in 1995, the school serves the Elundini Local Municipality community under the Joe Gqabi District of Education.</p>
-              <p>Driven by the motto "Success Thru Education," Sidinane S.S.S. nurtures over 1,300 learners and is staffed by more than 50 dedicated educators. The school offers a broad curriculum spanning academic, technical, and vocational streams, equipping learners with the skills and knowledge needed for higher education, employment, and active citizenship.</p>
+              <p>Driven by the motto "Success Thru Education," Sidinane S.S.S. nurtures 1,291 learners — 721 male and 570 female — and is supported by 63 dedicated staff members. The school offers a broad curriculum spanning academic, technical, and vocational streams, equipping learners with the skills and knowledge needed for higher education, employment, and active citizenship.</p>
               <p>The school is known for its vibrant school culture, spirited matric farewell traditions, strong performance in choral and cultural competitions, and a growing track record of academic achievement. Sidinane S.S.S. remains a cornerstone institution for the community of Mount Fletcher.</p>
             </div>
           </motion.div>
@@ -76,10 +76,10 @@ export const About = () => {
               <div className="flex flex-col items-center justify-center bg-school-blue p-8 md:p-10">
                 <div className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 shadow-xl mb-5" style={{ borderColor: '#5BC0EB' }}>
                   <div className="w-full h-full flex items-center justify-center bg-[#061530]">
-                    <span className="text-4xl font-bold text-white/60">BVS</span>
+                    <span className="text-4xl font-bold text-white/60">LG</span>
                   </div>
                 </div>
-                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr Mavuma</h3>
+                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr Mavuma LG</h3>
                 <p className="text-sm font-semibold mt-1 text-center" style={{ color: '#5BC0EB' }}>Principal</p>
                 <div className="w-10 h-0.5 mt-4 rounded-full opacity-60" style={{ backgroundColor: '#5BC0EB' }} />
               </div>
@@ -87,7 +87,7 @@ export const About = () => {
               <div className="md:col-span-2 p-8 md:p-10 flex flex-col justify-center">
                 <div className="space-y-4 text-gray-700 leading-relaxed">
                   <p>Welcome to Sidinane Senior Secondary School. We are committed to providing a safe, inclusive and stimulating environment that enables every learner to reach their full potential.</p>
-                  <p>We value respect, integrity and ubuntu. Our motto — "Success Thru Education" — guides everything we do. Together with our dedicated staff of over 50 educators, we strive to equip our learners with the academic, technical and life skills they need to succeed.</p>
+                  <p>We value respect, integrity and ubuntu. Our motto — "Success Thru Education" — guides everything we do. Together with our dedicated staff of 63 educators and support personnel, we strive to equip our learners with the academic, technical and life skills they need to succeed.</p>
                   <p>We invite parents and the community to join us in shaping the future of our learners.</p>
                 </div>
               </div>
@@ -111,6 +111,8 @@ export const About = () => {
               { label: 'Province', value: 'Eastern Cape' },
               { label: 'District', value: 'Joe Gqabi' },
               { label: 'Municipality', value: 'Elundini Local Municipality' },
+              { label: 'Principal Email', value: 'principal.200501098@ecschools.org.za' },
+              { label: 'Enrolment', value: '1,291 (721 male, 570 female)' },
             ].map((item) => (
               <div key={item.label} className="bg-gray-50 rounded-2xl p-5 border border-gray-100 text-center">
                 <p className="text-xs font-bold text-school-blue uppercase tracking-widest mb-1">{item.label}</p>

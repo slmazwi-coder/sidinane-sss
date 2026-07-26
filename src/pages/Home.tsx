@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Award, TrendingUp, Users, Megaphone, ArrowRight, BookOpen } from 'lucide-react';
+import { Award, Users, User, Megaphone, ArrowRight, BookOpen } from 'lucide-react';
 
 const stats = [
-  { label: 'Total Learners', value: '1,350+', icon: Users },
-  { label: 'Dedicated Educators', value: '51', icon: Award },
-  { label: 'Established', value: '1995', icon: TrendingUp },
+  { label: 'Total Learners', value: '1,291', icon: Users },
+  { label: 'Male Learners', value: '721', icon: User },
+  { label: 'Female Learners', value: '570', icon: User },
+  { label: 'Dedicated Staff', value: '63', icon: Award },
 ];
 
 export const Home = () => {
@@ -54,7 +55,7 @@ export const Home = () => {
 
       {/* Stats */}
       <section className="py-12 bg-gray-50 -mt-4 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat, i) => (
             <motion.div
               key={i}
