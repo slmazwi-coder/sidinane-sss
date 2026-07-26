@@ -1,20 +1,56 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { login } from './utils/storage';
-import { Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { login, setAdminPassword } from './utils/storage';
+import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
 export const AdminLogin = () => {
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [setupMode, setSetupMode] = useState(false);
+  const [setupUsername, setSetupUsername] = useState('');
+  const [setupPassword, setSetupPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (login(password)) {
+    setError('');
+
+    if (setupMode) {
+      if (setupPassword.length < 6) {
+        setError('Password must be at least 6 characters.');
+        return;
+      }
+      if (setupPassword !== confirmPassword) {
+        setError('Passwords do not match.');
+        return;
+      }
+      await setAdminPassword(setupUsername, setupPassword);
+      const result = await login(setupUsername, setupPassword);
+      if (result.success) {
+        navigate('/admin');
+      } else {
+        setError('Could not complete setup. Please try again.');
+      }
+      return;
+    }
+
+    if (!username.trim()) {
+      setError('Please enter your username.');
+      return;
+    }
+
+    const result = await login(username.trim(), password);
+    if (result.success) {
       navigate('/admin');
+    } else if (result.requiresSetup) {
+      setSetupMode(true);
+      setSetupUsername(username.trim());
+      setPassword('');
     } else {
-      setError('Invalid password. Please try again.');
+      setError('Invalid username or password.');
     }
   };
 
@@ -31,27 +67,60 @@ export const AdminLogin = () => {
         </button>
 
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-school-blue rounded-full flex items-center justify-center mx-auto mb-4">
-            <Lock className="text-white" size={28} />
-          </div>
-          <h1 className="text-2xl font-bold text-white">Staff Portal</h1>
+          <img
+            src="/assets/logo/slogo.png"
+            alt="Sidinane S.S.S."
+            className="w-16 h-16 mx-auto mb-4 object-contain rounded-full bg-white p-2"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+          <h1 className="text-2xl font-bold text-white">Sidinane Staff Portal</h1>
           <p className="text-gray-400 text-sm mt-1">Sidinane S.S.S. Administration</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
-            <div className="relative">
+        {setupMode ? (
+          <div className="bg-school-blue/10 border border-school-blue/30 rounded-xl p-4 mb-6">
+            <p className="text-sm text-gray-200">
+              First login for <strong className="text-white">{setupUsername}</strong>. Please create a secure password.
+            </p>
+          </div>
+        ) : null}
+
+        <form onSubmit={handleLogin} className="space-y-5">
+          {!setupMode && (
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Username</label>
               <input
-                type={showPassword ? 'text' : 'password'}
-                value={password}
+                type="text"
+                value={username}
                 onChange={(e) => {
-                  setPassword(e.target.value);
+                  setUsername(e.target.value);
                   setError('');
                 }}
                 className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-school-blue focus:border-transparent"
-                placeholder="Enter admin password"
+                placeholder="e.g. principal"
                 autoFocus
+              />
+            </div>
+          )}
+
+          <div>
+            <label className="block text-sm font-medium text-gray-300 mb-2">
+              {setupMode ? 'Create Password' : 'Password'}
+            </label>
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={setupMode ? setupPassword : password}
+                onChange={(e) => {
+                  if (setupMode) {
+                    setSetupPassword(e.target.value);
+                  } else {
+                    setPassword(e.target.value);
+                  }
+                  setError('');
+                }}
+                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-school-blue focus:border-transparent"
+                placeholder={setupMode ? 'Create a password' : 'Enter your password'}
               />
               <button
                 type="button"
@@ -64,14 +133,45 @@ export const AdminLogin = () => {
             </div>
           </div>
 
+          {setupMode && (
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value);
+                  setError('');
+                }}
+                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-school-blue focus:border-transparent"
+                placeholder="Confirm your password"
+              />
+            </div>
+          )}
+
           {error && <p className="text-red-400 text-sm text-center">{error}</p>}
 
           <button
             type="submit"
             className="w-full bg-school-blue text-white py-3 rounded-xl font-bold hover:bg-green-800 transition-colors"
           >
-            Sign In
+            {setupMode ? 'Create Password & Sign In' : 'Sign In'}
           </button>
+
+          {setupMode && (
+            <button
+              type="button"
+              onClick={() => {
+                setSetupMode(false);
+                setSetupPassword('');
+                setConfirmPassword('');
+                setError('');
+              }}
+              className="w-full text-sm text-gray-400 hover:text-white"
+            >
+              Back to login
+            </button>
+          )}
         </form>
 
         <p className="text-center text-gray-500 text-xs mt-8">Authorized personnel only</p>

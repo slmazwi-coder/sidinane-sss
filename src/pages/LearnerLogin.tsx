@@ -1,37 +1,43 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { validateParentLogin, getLearnerIdByStudentNumber } from '../admin/utils/storage';
 import { Lock, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 
-function normalizeStudentNumber(v: string) {
-  return v.trim();
-}
-
-function normalizeIdNumber(v: string) {
-  return v.trim();
-}
-
-export const StudentLogin = () => {
+export const LearnerLogin = () => {
   const [studentNumber, setStudentNumber] = useState('');
-  const [idNumber, setIdNumber] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-
+  const [hint, setHint] = useState('');
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setHint('');
 
-    const sn = normalizeStudentNumber(studentNumber);
-    const id = normalizeIdNumber(idNumber);
+    const sn = studentNumber.trim();
+    const pw = password.trim();
 
-    if (!sn || !id) {
-      setError('Please enter your student number and ID number.');
+    if (!sn || !pw) {
+      setError('Please enter the learner admission number and password.');
       return;
     }
 
-    sessionStorage.setItem('sid_student_portal_student_number', sn);
-    navigate('/student');
+    const valid = await validateParentLogin(sn, pw);
+    if (!valid) {
+      const defaultPw = getLearnerIdByStudentNumber(sn);
+      if (!defaultPw) {
+        setError('No record found for this admission number. Please contact the school office.');
+      } else {
+        setError('Incorrect password.');
+        setHint('First-time login? Use the learner ID number as the password.');
+      }
+      return;
+    }
+
+    sessionStorage.setItem('sid_learner_portal_student_number', sn);
+    navigate('/learner');
   };
 
   return (
@@ -47,21 +53,25 @@ export const StudentLogin = () => {
         </button>
 
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-school-blue rounded-full flex items-center justify-center mx-auto mb-4">
-            <Lock className="text-white" size={28} />
-          </div>
-          <h1 className="text-2xl font-bold text-white">Student Portal</h1>
-          <p className="text-gray-400 text-sm mt-1">Sidinane S.S.S.</p>
+          <img
+            src="/assets/logo/slogo.png"
+            alt="Sidinane S.S.S."
+            className="w-16 h-16 mx-auto mb-4 object-contain rounded-full bg-white p-2"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+          <h1 className="text-2xl font-bold text-white">Learner Portal</h1>
+          <p className="text-gray-400 text-sm mt-1">Parent access to learner letters and reports</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Student number</label>
+            <label className="block text-sm font-medium text-gray-300 mb-2">Learner admission number</label>
             <input
               value={studentNumber}
               onChange={(e) => {
                 setStudentNumber(e.target.value);
                 setError('');
+                setHint('');
               }}
               className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-school-blue focus:border-transparent"
               placeholder="e.g. 2027-000123"
@@ -70,17 +80,18 @@ export const StudentLogin = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">ID number</label>
+            <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
-                value={idNumber}
+                value={password}
                 onChange={(e) => {
-                  setIdNumber(e.target.value);
+                  setPassword(e.target.value);
                   setError('');
+                  setHint('');
                 }}
                 className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-school-blue focus:border-transparent"
-                placeholder="Enter your ID number"
+                placeholder="Default is the learner ID number"
               />
               <button
                 type="button"
@@ -94,6 +105,7 @@ export const StudentLogin = () => {
           </div>
 
           {error ? <p className="text-red-400 text-sm text-center">{error}</p> : null}
+          {hint ? <p className="text-amber-400 text-sm text-center">{hint}</p> : null}
 
           <button
             type="submit"

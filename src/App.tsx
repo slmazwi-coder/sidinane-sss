@@ -15,8 +15,8 @@ import { Achievements } from './pages/Achievements';
 import { Activities } from './pages/Activities';
 import { Admissions } from './pages/Admissions';
 import { Contact } from './pages/Contact';
-import { StudentLogin } from './pages/StudentLogin';
-import { StudentPortal } from './pages/StudentPortal';
+import { LearnerLogin } from './pages/LearnerLogin';
+import { LearnerPortal } from './pages/LearnerPortal';
 
 // Admin imports
 import { AdminLogin } from './admin/AdminLogin';
@@ -64,9 +64,9 @@ export default function App() {
         <Route path="/admissions" element={<PageShell><Admissions /></PageShell>} />
         <Route path="/contact" element={<PageShell><Contact /></PageShell>} />
 
-        {/* Student portal routes */}
-        <Route path="/student/login" element={<StudentLogin />} />
-        <Route path="/student" element={<StudentPortal />} />
+        {/* Learner / Parent portal routes */}
+        <Route path="/learner/login" element={<LearnerLogin />} />
+        <Route path="/learner" element={<LearnerPortal />} />
 
         {/* Admin routes */}
         <Route path="/admin/login" element={<AdminLogin />} />
@@ -78,7 +78,7 @@ export default function App() {
           <Route path="documents" element={<DocumentsEditor />} />
           <Route path="extra-curricular" element={<ExtraCurricularEditor />} />
           <Route path="applications" element={<ApplicationsEditor />} />
-          <Route path="student-documents" element={<StudentDocsEditor />} />
+          <Route path="learner-documents" element={<StudentDocsEditor />} />
           <Route path="contact" element={<ContactEditor />} />
         </Route>
       </Routes>
