@@ -54,7 +54,8 @@ export const Home = () => {
       </section>
 
       {/* Stats */}
-      <section className="py-12 bg-gray-50 -mt-4 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
+      <section className="py-12 bg-gray-50 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 mt-12">
+        <h2 className="section-title">Learner Numbers</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat, i) => (
             <motion.div
@@ -77,7 +78,19 @@ export const Home = () => {
         </div>
       </section>
 
-
+      {/* Motto Section */}
+      <section className="py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="section-title">Our Motto</h2>
+          <p className="text-2xl text-gray-700 leading-relaxed font-light italic">
+            "Success Thru Education"
+          </p>
+          <p className="mt-6 text-gray-500 text-lg max-w-2xl mx-auto">
+            A Quintile 2, no-fee comprehensive public school in Mount Fletcher, Eastern Cape —
+            serving the Xaxazana Village and Elundini Local Municipality community since 1995, preparing learners for the National Senior Certificate from Grade 10 through Grade 12.
+          </p>
+        </div>
+      </section>
     </div>
   );
 };
