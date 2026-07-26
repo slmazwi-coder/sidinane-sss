@@ -83,6 +83,9 @@ export default function App() {
           <Route path="learner-documents" element={<StudentDocsEditor />} />
           <Route path="contact" element={<ContactEditor />} />
         </Route>
+
+        {/* Catch-all: redirect unknown paths to home instead of showing a blank page */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <ChatbotWidget />
