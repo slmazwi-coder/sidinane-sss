@@ -29,7 +29,9 @@ School details:
 
 Be warm, clear and concise. Always encourage. If you are unsure about something very specific, direct them to call the school at 039 257 3004.`;
 
-const API_KEY = process.env.GEMINI_API_KEY || '';
+const API_KEY = (import.meta.env?.VITE_GEMINI_API_KEY as string | undefined)
+  || process.env.GEMINI_API_KEY
+  || '';
 const MODEL = 'gemini-2.5-flash';
 
 export async function generateChatResponse(message: string, language = 'English'): Promise<string> {
