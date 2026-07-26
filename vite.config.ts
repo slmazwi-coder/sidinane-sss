@@ -9,7 +9,7 @@ export default defineConfig(({mode}) => {
   const vulavulaKey = process.env.VULAVULA_API_KEY || env.VULAVULA_API_KEY || '';
   return {
     plugins: [react(), tailwindcss()],
-    base: './',
+    base: '/',
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(geminiKey),
       'process.env.VULAVULA_API_KEY': JSON.stringify(vulavulaKey),
