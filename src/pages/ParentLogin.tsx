@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { validateParentLogin, getLearnerIdByStudentNumber } from '../admin/utils/storage';
-import { Lock, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 
-export const LearnerLogin = () => {
+export const ParentLogin = () => {
   const [studentNumber, setStudentNumber] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -37,7 +37,7 @@ export const LearnerLogin = () => {
     }
 
     sessionStorage.setItem('sid_learner_portal_student_number', sn);
-    navigate('/learner');
+    navigate('/parent/portal');
   };
 
   return (
@@ -59,8 +59,8 @@ export const LearnerLogin = () => {
             className="w-16 h-16 mx-auto mb-4 object-contain rounded-full bg-white p-2"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
-          <h1 className="text-2xl font-bold text-white">Learner Portal</h1>
-          <p className="text-gray-400 text-sm mt-1">Parent access to learner letters and reports</p>
+          <h1 className="text-2xl font-bold text-white">Parent Portal</h1>
+          <p className="text-gray-400 text-sm mt-1">Access your child's letters and reports</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">

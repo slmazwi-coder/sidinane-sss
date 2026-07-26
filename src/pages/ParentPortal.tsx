@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FileText, LogOut, Search, Lock } from 'lucide-react';
 import { getLearnerDocs, validateParentLogin, setParentPassword } from '../admin/utils/storage';
 
-export const LearnerPortal = () => {
+export const ParentPortal = () => {
   const navigate = useNavigate();
 
   const studentNumber = useMemo(() => {
@@ -19,7 +19,7 @@ export const LearnerPortal = () => {
   const [passwordMsg, setPasswordMsg] = useState('');
 
   useEffect(() => {
-    if (!studentNumber) navigate('/learner/login');
+    if (!studentNumber) navigate('/parent/login');
   }, [studentNumber, navigate]);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export const LearnerPortal = () => {
 
   const logout = () => {
     sessionStorage.removeItem('sid_learner_portal_student_number');
-    navigate('/learner/login');
+    navigate('/parent/login');
   };
 
   const handleChangePassword = async (e: React.FormEvent) => {
@@ -78,7 +78,7 @@ export const LearnerPortal = () => {
               onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
             <div>
-              <div className="text-sm text-white/80">Learner Portal</div>
+              <div className="text-sm text-white/80">Parent Portal</div>
               <div className="text-2xl font-bold">Admission No: {studentNumber}</div>
             </div>
           </div>
@@ -151,7 +151,7 @@ export const LearnerPortal = () => {
 
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="flex flex-wrap gap-3 items-center justify-between mb-6">
-          <h1 className="text-xl font-bold text-gray-900">My learner documents</h1>
+          <h1 className="text-xl font-bold text-gray-900">My child's documents</h1>
           <div className="relative w-full sm:w-80">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
