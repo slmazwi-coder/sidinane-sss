@@ -1,99 +1,79 @@
 import React, { useMemo, useState } from 'react';
 import { Upload, FileText, Trash2, ShieldCheck } from 'lucide-react';
-
-type UploadRow = {
-  studentNumber: string;
-  title: string;
-  category: string;
-  year: string;
-  term: string;
-  fileName: string;
-  fileDataUrl: string;
-};
+import { getLearnerDocs, setLearnerDocs, type LearnerDoc } from '../utils/storage';
 
 // NOTE:
-// This is a UI stub that matches your current "demo storage" style (DataURLs in browser storage).
+// This is a UI demo that stores documents as DataURLs in browser storage.
 // For real security, this must upload to private storage with server-side auth.
 
 function generateId() {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
-function getStoreKey(studentNumber: string) {
-  return `mh_student_docs_${studentNumber}`;
-}
-
-function getDocs(studentNumber: string) {
-  try {
-    const raw = localStorage.getItem(getStoreKey(studentNumber));
-    if (!raw) return [];
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
-}
-
-function setDocs(studentNumber: string, docs: any[]) {
-  localStorage.setItem(getStoreKey(studentNumber), JSON.stringify(docs));
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
 }
 
 export const StudentDocsEditor = () => {
-  const [row, setRow] = useState<UploadRow>({
-    studentNumber: '',
-    title: '',
-    category: 'Report',
-    year: new Date().getFullYear().toString(),
-    term: '',
-    fileName: '',
-    fileDataUrl: '',
-  });
+  const [studentNumber, setStudentNumber] = useState('');
+  const [title, setTitle] = useState('');
+  const [category, setCategory] = useState('Report');
+  const [year, setYear] = useState(new Date().getFullYear().toString());
+  const [term, setTerm] = useState('');
+  const [fileName, setFileName] = useState('');
+  const [fileDataUrl, setFileDataUrl] = useState('');
+  const [previewDocs, setPreviewDocs] = useState<LearnerDoc[]>([]);
 
-  const [previewDocs, setPreviewDocs] = useState<any[]>([]);
-
-  const canUpload = row.studentNumber && row.title && row.fileDataUrl;
+  const canUpload = studentNumber.trim() && title.trim() && fileDataUrl;
 
   const loadPreview = () => {
-    setPreviewDocs(getDocs(row.studentNumber.trim()));
+    setPreviewDocs(getLearnerDocs(studentNumber.trim()));
   };
 
-  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      setRow((p) => ({ ...p, fileName: file.name, fileDataUrl: String(reader.result) }));
-    };
-    reader.readAsDataURL(file);
+    const dataUrl = await fileToDataUrl(file);
+    setFileName(file.name);
+    setFileDataUrl(dataUrl);
   };
 
   const upload = () => {
-    const studentNumber = row.studentNumber.trim();
-    const docs = getDocs(studentNumber);
+    const sn = studentNumber.trim();
+    const docs = getLearnerDocs(sn);
 
-    const doc = {
+    const doc: LearnerDoc = {
       id: generateId(),
-      title: row.title.trim(),
-      category: row.category,
-      year: row.year,
-      term: row.term,
-      fileName: row.fileName,
-      fileUrl: row.fileDataUrl,
+      studentNumber: sn,
+      title: title.trim(),
+      category,
+      year,
+      term,
+      fileName,
+      fileUrl: fileDataUrl,
       createdAt: new Date().toISOString(),
     };
 
     const updated = [doc, ...docs];
-    setDocs(studentNumber, updated);
+    setLearnerDocs(sn, updated);
     setPreviewDocs(updated);
 
-    setRow((p) => ({ ...p, title: '', term: '', fileName: '', fileDataUrl: '' }));
+    setTitle('');
+    setTerm('');
+    setFileName('');
+    setFileDataUrl('');
   };
 
   const remove = (id: string) => {
-    const studentNumber = row.studentNumber.trim();
-    const docs = getDocs(studentNumber);
-    const updated = docs.filter((d: any) => d.id !== id);
-    setDocs(studentNumber, updated);
+    const sn = studentNumber.trim();
+    const docs = getLearnerDocs(sn);
+    const updated = docs.filter((d) => d.id !== id);
+    setLearnerDocs(sn, updated);
     setPreviewDocs(updated);
   };
 
@@ -103,8 +83,8 @@ export const StudentDocsEditor = () => {
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Student documents</h1>
-          <p className="text-gray-400 text-sm">Upload reports and assessments per student number.</p>
+          <h1 className="text-2xl font-bold">Learner documents</h1>
+          <p className="text-gray-400 text-sm">Upload learner letters, reports and assessments per admission number.</p>
         </div>
         <div className="flex items-center gap-2 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
           <ShieldCheck size={12} className="text-green-500" /> Demo mode (local browser storage)
@@ -114,10 +94,10 @@ export const StudentDocsEditor = () => {
       <div className="bg-gray-800 border border-gray-700 rounded-2xl p-6 mb-6 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Student number</label>
+            <label className="block text-sm text-gray-400 mb-1">Learner admission number</label>
             <input
-              value={row.studentNumber}
-              onChange={(e) => setRow({ ...row, studentNumber: e.target.value })}
+              value={studentNumber}
+              onChange={(e) => setStudentNumber(e.target.value)}
               className="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white"
               placeholder="e.g. 2027-000123"
             />
@@ -125,10 +105,10 @@ export const StudentDocsEditor = () => {
           <div>
             <label className="block text-sm text-gray-400 mb-1">Title</label>
             <input
-              value={row.title}
-              onChange={(e) => setRow({ ...row, title: e.target.value })}
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
               className="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white"
-              placeholder="e.g. Term 1 Report"
+              placeholder="e.g. Term 1 Report / Absence Letter"
             />
           </div>
         </div>
@@ -137,11 +117,12 @@ export const StudentDocsEditor = () => {
           <div>
             <label className="block text-sm text-gray-400 mb-1">Category</label>
             <select
-              value={row.category}
-              onChange={(e) => setRow({ ...row, category: e.target.value })}
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
               className="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white"
             >
               <option>Report</option>
+              <option>Letter</option>
               <option>Assessment</option>
               <option>Homework</option>
               <option>Other</option>
@@ -150,8 +131,8 @@ export const StudentDocsEditor = () => {
           <div>
             <label className="block text-sm text-gray-400 mb-1">Year</label>
             <input
-              value={row.year}
-              onChange={(e) => setRow({ ...row, year: e.target.value })}
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
               className="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white"
               placeholder="2026"
             />
@@ -159,8 +140,8 @@ export const StudentDocsEditor = () => {
           <div>
             <label className="block text-sm text-gray-400 mb-1">Term</label>
             <input
-              value={row.term}
-              onChange={(e) => setRow({ ...row, term: e.target.value })}
+              value={term}
+              onChange={(e) => setTerm(e.target.value)}
               className="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white"
               placeholder="Term 1"
             />
@@ -168,7 +149,7 @@ export const StudentDocsEditor = () => {
           <div>
             <label className="block text-sm text-gray-400 mb-1">File</label>
             <label className="flex items-center gap-2 bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 cursor-pointer hover:bg-gray-600 text-white">
-              <Upload size={16} /> {row.fileName || 'Choose file...'}
+              <Upload size={16} /> {fileName || 'Choose file...'}
               <input type="file" accept="application/pdf,image/*" onChange={onFile} className="hidden" />
             </label>
           </div>
@@ -184,10 +165,10 @@ export const StudentDocsEditor = () => {
           </button>
           <button
             onClick={loadPreview}
-            disabled={!row.studentNumber.trim()}
+            disabled={!studentNumber.trim()}
             className="bg-gray-700 hover:bg-gray-600 border border-gray-600 text-white px-6 py-2 rounded-xl font-medium disabled:opacity-50"
           >
-            Load student documents
+            Load learner documents
           </button>
         </div>
       </div>
@@ -201,7 +182,7 @@ export const StudentDocsEditor = () => {
           <div className="text-gray-500 text-sm">No documents loaded.</div>
         ) : (
           <div className="space-y-2">
-            {docsForStudent.map((d: any) => (
+            {docsForStudent.map((d) => (
               <div key={d.id} className="flex items-center justify-between gap-3 bg-gray-900/40 border border-gray-700 rounded-xl px-3 py-2">
                 <div className="min-w-0">
                   <div className="text-sm text-white font-semibold truncate">{d.title}</div>

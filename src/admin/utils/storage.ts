@@ -388,13 +388,170 @@ export const getResultsByYear = (year: string) =>
   getObject<YearResults | null>(`admin_results_${year}`, defaultResults[year] || null);
 export const setResultsByYear = (year: string, data: YearResults) => setObject(`admin_results_${year}`, data);
 
-// Auth
-export const isAuthenticated = () => localStorage.getItem('admin_auth') === 'true';
-export const login = (password: string): boolean => {
-  if (password === 'admin2026') {
-    localStorage.setItem('admin_auth', 'true');
+// ── Shared hashing helper ──────────────────────────────────────────────────────
+
+async function sha256(input: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(input);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ── Admin User Management ────────────────────────────────────────────────────
+
+export type AdminUser = {
+  username: string;
+  name: string;
+  role: string;
+  passwordHash?: string;
+  requiresSetup: boolean;
+};
+
+const ADMIN_USERS_KEY = 'sid_admin_users';
+const ADMIN_CURRENT_KEY = 'sid_admin_current_user';
+
+export const getAdminUsers = (): AdminUser[] => getItems<AdminUser>(ADMIN_USERS_KEY);
+
+export async function seedAdminUsers(): Promise<void> {
+  if (getAdminUsers().length > 0) return;
+
+  const age34Hash = await sha256('AgeSidinane#26');
+
+  const defaults: AdminUser[] = [
+    { username: 'principal', name: 'Principal', role: 'Principal', requiresSetup: true },
+    { username: 'deputy1', name: 'Deputy Principal 1', role: 'Deputy Principal', requiresSetup: true },
+    { username: 'deputy2', name: 'Deputy Principal 2', role: 'Deputy Principal', requiresSetup: true },
+    { username: 'admin1', name: 'Admin 1', role: 'Administrator', requiresSetup: true },
+    { username: 'admin2', name: 'Admin 2', role: 'Administrator', requiresSetup: true },
+    { username: 'age34', name: 'Age34', role: 'Maintenance', passwordHash: age34Hash, requiresSetup: false },
+  ];
+
+  setItems(ADMIN_USERS_KEY, defaults);
+}
+
+export const getCurrentAdmin = (): AdminUser | null => {
+  try {
+    const raw = localStorage.getItem(ADMIN_CURRENT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
+export const setCurrentAdmin = (user: AdminUser | null): void => {
+  if (user) {
+    localStorage.setItem(ADMIN_CURRENT_KEY, JSON.stringify(user));
+  } else {
+    localStorage.removeItem(ADMIN_CURRENT_KEY);
+  }
+};
+
+export const isAuthenticated = (): boolean => !!getCurrentAdmin();
+
+export const logout = (): void => {
+  localStorage.removeItem(ADMIN_CURRENT_KEY);
+};
+
+export async function login(username: string, password: string): Promise<{ success: boolean; requiresSetup?: boolean; user?: AdminUser }> {
+  await seedAdminUsers();
+  const users = getAdminUsers();
+  const user = users.find((u) => u.username === username);
+  if (!user) return { success: false };
+
+  if (user.requiresSetup && !user.passwordHash) {
+    return { success: false, requiresSetup: true, user };
+  }
+
+  if (!user.passwordHash) return { success: false };
+
+  const hash = await sha256(password);
+  if (hash === user.passwordHash) {
+    setCurrentAdmin(user);
+    return { success: true, user };
+  }
+
+  return { success: false };
+}
+
+export async function setAdminPassword(username: string, password: string): Promise<void> {
+  const users = getAdminUsers();
+  const idx = users.findIndex((u) => u.username === username);
+  if (idx === -1) return;
+  const hash = await sha256(password);
+  users[idx] = { ...users[idx], passwordHash: hash, requiresSetup: false };
+  setItems(ADMIN_USERS_KEY, users);
+}
+
+// ── Learner / Parent Portal ──────────────────────────────────────────────────
+
+export type LearnerDoc = {
+  id: string;
+  studentNumber: string;
+  title: string;
+  category: string;
+  year: string;
+  term: string;
+  fileName: string;
+  fileUrl: string;
+  createdAt: string;
+};
+
+export type ParentAccount = {
+  studentNumber: string;
+  passwordHash: string;
+};
+
+const LEARNER_DOCS_KEY = (studentNumber: string) => `sid_learner_docs_${studentNumber}`;
+const PARENT_ACC_KEY = (studentNumber: string) => `sid_parent_account_${studentNumber}`;
+
+export const getLearnerDocs = (studentNumber: string): LearnerDoc[] => {
+  try {
+    const raw = localStorage.getItem(LEARNER_DOCS_KEY(studentNumber));
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+};
+
+export const setLearnerDocs = (studentNumber: string, docs: LearnerDoc[]): void => {
+  localStorage.setItem(LEARNER_DOCS_KEY(studentNumber), JSON.stringify(docs));
+};
+
+export const getParentAccount = (studentNumber: string): ParentAccount | null => {
+  try {
+    const raw = localStorage.getItem(PARENT_ACC_KEY(studentNumber));
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
+export const setParentPassword = async (studentNumber: string, password: string): Promise<void> => {
+  const hash = await sha256(password);
+  localStorage.setItem(PARENT_ACC_KEY(studentNumber), JSON.stringify({ studentNumber, passwordHash: hash }));
+};
+
+export function getLearnerIdByStudentNumber(studentNumber: string): string | undefined {
+  const apps = getApplications();
+  const app = apps.find((a) => a.studentNumber === studentNumber);
+  return app?.learner?.identificationNumber;
+}
+
+export async function validateParentLogin(studentNumber: string, password: string): Promise<boolean> {
+  const account = getParentAccount(studentNumber);
+  if (account) {
+    return (await sha256(password)) === account.passwordHash;
+  }
+
+  // First-time login: default password is the learner's ID number.
+  const defaultPassword = getLearnerIdByStudentNumber(studentNumber);
+  if (!defaultPassword) return false;
+
+  if (password === defaultPassword) {
+    await setParentPassword(studentNumber, password);
     return true;
   }
+
   return false;
-};
-export const logout = () => localStorage.removeItem('admin_auth');
+}

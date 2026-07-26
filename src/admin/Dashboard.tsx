@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Newspaper, Info, Trophy, FileText, Activity, Users, Phone } from 'lucide-react';
+import { Newspaper, Info, Trophy, FileText, Activity, Users, Phone, FolderUp } from 'lucide-react';
 
 const cards = [
   { label: 'News', desc: 'Add, edit, or remove news articles', icon: Newspaper, path: '/admin/news', color: 'bg-blue-600' },
@@ -15,6 +15,7 @@ const cards = [
     color: 'bg-orange-600',
   },
   { label: 'Applications', desc: 'Review student applications', icon: Users, path: '/admin/applications', color: 'bg-red-600' },
+  { label: 'Learner Docs', desc: 'Upload reports and letters per learner', icon: FolderUp, path: '/admin/learner-documents', color: 'bg-indigo-600' },
   { label: 'Contact', desc: 'Update contact information', icon: Phone, path: '/admin/contact', color: 'bg-teal-600' },
 ];
 
