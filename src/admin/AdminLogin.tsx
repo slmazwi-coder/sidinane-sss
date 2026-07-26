@@ -73,7 +73,7 @@ export const AdminLogin = () => {
             className="w-16 h-16 mx-auto mb-4 object-contain rounded-full bg-white p-2"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
-          <h1 className="text-2xl font-bold text-white">Sidinane Staff Portal</h1>
+          <h1 className="text-2xl font-bold text-white">Staff Portal</h1>
           <p className="text-gray-400 text-sm mt-1">Sidinane S.S.S. Administration</p>
         </div>
 

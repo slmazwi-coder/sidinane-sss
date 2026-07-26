@@ -84,14 +84,6 @@ export const Hero = () => {
             className="h-24 w-24 mx-auto rounded-full border-4 border-[#5BC0EB] shadow-2xl object-contain bg-white"
           />
         </motion.div>
-        <motion.h1
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
-          className="text-4xl md:text-6xl font-bold mb-2 uppercase"
-        >
-          Sidinane S.S.S.
-        </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}

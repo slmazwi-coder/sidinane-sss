@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, User } from 'lucide-react';
+import { Menu, X, Users } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const navLinks = [
@@ -38,8 +38,8 @@ export const Navbar = () => {
               </div>
             </Link>
             <div className="hidden md:flex items-center gap-3 shrink-0">
-              <Link to="/student/login" className={cn('px-4 py-2 rounded-lg text-sm font-bold transition-colors inline-flex items-center gap-2', location.pathname.startsWith('/student') ? 'text-white bg-school-blue' : 'text-school-blue border border-school-blue hover:bg-school-blue hover:text-white')}>
-                <User size={15} /> Student Portal
+              <Link to="/parent" className={cn('px-4 py-2 rounded-lg text-sm font-bold transition-colors inline-flex items-center gap-2', location.pathname.startsWith('/parent') ? 'text-white bg-school-blue' : 'text-school-blue border border-school-blue hover:bg-school-blue hover:text-white')}>
+                <Users size={15} /> Parent Portal
               </Link>
             </div>
             <div className="md:hidden flex items-center shrink-0 ml-2">
@@ -70,8 +70,8 @@ export const Navbar = () => {
               </Link>
             ))}
             <div className="pt-2 border-t border-gray-100">
-              <Link to="/student/login" onClick={() => setIsOpen(false)} className={cn('flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-bold transition-colors', location.pathname.startsWith('/student') ? 'text-white bg-school-blue' : 'text-school-blue bg-blue-50 hover:bg-blue-100')}>
-                <User size={15} /> Student Portal
+              <Link to="/parent" onClick={() => setIsOpen(false)} className={cn('flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-bold transition-colors', location.pathname.startsWith('/parent') ? 'text-white bg-school-blue' : 'text-school-blue bg-blue-50 hover:bg-blue-100')}>
+                <Users size={15} /> Parent Portal
               </Link>
             </div>
           </div>

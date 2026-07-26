@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -15,8 +15,9 @@ import { Achievements } from './pages/Achievements';
 import { Activities } from './pages/Activities';
 import { Admissions } from './pages/Admissions';
 import { Contact } from './pages/Contact';
-import { LearnerLogin } from './pages/LearnerLogin';
-import { LearnerPortal } from './pages/LearnerPortal';
+import { ParentLanding } from './pages/ParentLanding';
+import { ParentLogin } from './pages/ParentLogin';
+import { ParentPortal } from './pages/ParentPortal';
 
 // Admin imports
 import { AdminLogin } from './admin/AdminLogin';
@@ -64,9 +65,12 @@ export default function App() {
         <Route path="/admissions" element={<PageShell><Admissions /></PageShell>} />
         <Route path="/contact" element={<PageShell><Contact /></PageShell>} />
 
-        {/* Learner / Parent portal routes */}
-        <Route path="/learner/login" element={<LearnerLogin />} />
-        <Route path="/learner" element={<LearnerPortal />} />
+        {/* Parent portal routes */}
+        <Route path="/parent" element={<ParentLanding />} />
+        <Route path="/parent/login" element={<ParentLogin />} />
+        <Route path="/parent/portal" element={<ParentPortal />} />
+        <Route path="/learner" element={<Navigate to="/parent" replace />} />
+        <Route path="/learner/login" element={<Navigate to="/parent/login" replace />} />
 
         {/* Admin routes */}
         <Route path="/admin/login" element={<AdminLogin />} />
