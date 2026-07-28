@@ -72,7 +72,7 @@ export const staffData: StaffMember[] = [
     "imgPosition": "center center"
   },
   {
-    "name": "Ms N.P. Pakkies",
+    "name": "Mrs N.P. Pakkies",
     "position": "Head of Department",
     "categories": [
       "Management",
@@ -112,7 +112,7 @@ export const staffData: StaffMember[] = [
     "imgPosition": "center center"
   },
   {
-    "name": "Ms N.C. Molefe",
+    "name": "Mrs N.C. Molefe",
     "position": "Class Teacher",
     "categories": [
       "Class Teachers",
@@ -134,7 +134,7 @@ export const staffData: StaffMember[] = [
     "imgPosition": "center center"
   },
   {
-    "name": "Ms N.R. Mehlomakulu",
+    "name": "Mrs N.R. Mehlomakulu",
     "position": "Class Teacher",
     "categories": [
       "Class Teachers",
@@ -156,7 +156,7 @@ export const staffData: StaffMember[] = [
     "imgPosition": "center center"
   },
   {
-    "name": "Ms L.C. Giyose",
+    "name": "Mrs L.C. Giyose",
     "position": "Class Teacher",
     "categories": [
       "Class Teachers",
@@ -254,7 +254,7 @@ export const staffData: StaffMember[] = [
     "classTeacherFor": "11B"
   },
   {
-    "name": "Ms B. Ntswabu",
+    "name": "Mrs B. Ntswabu",
     "position": "Class Teacher",
     "categories": [
       "Class Teachers",
@@ -316,7 +316,7 @@ export const staffData: StaffMember[] = [
     "imgPosition": "center center"
   },
   {
-    "name": "Ms B. Majikijela",
+    "name": "Mrs B. Majikijela",
     "position": "Class Teacher",
     "categories": [
       "Class Teachers",
@@ -410,17 +410,19 @@ export const staffData: StaffMember[] = [
     "position": "Educator",
     "categories": [
       "Subject Teachers"
-    ]
+    ],
+    "image": "sempu.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Ms G. Jozi",
+    "name": "Mrs G. Jozi",
     "position": "Educator",
     "categories": [
       "Subject Teachers"
     ]
   },
   {
-    "name": "Ms G.L. Siyotula",
+    "name": "Mrs G.L. Siyotula",
     "position": "Educator",
     "categories": [
       "Subject Teachers"
@@ -455,7 +457,9 @@ export const staffData: StaffMember[] = [
     "categories": [
       "Support Staff"
     ],
-    "supportOrder": 1
+    "supportOrder": 1,
+    "image": "lepita.png",
+    "imgPosition": "center center"
   },
   {
     "name": "Ms O. Gonxo",
@@ -559,7 +563,9 @@ export const staffData: StaffMember[] = [
     "categories": [
       "Support Staff"
     ],
-    "supportOrder": 6
+    "supportOrder": 6,
+    "image": "sibizo-tholakele.png",
+    "imgPosition": "center center"
   },
   {
     "name": "Mr K.M. Heisi",
