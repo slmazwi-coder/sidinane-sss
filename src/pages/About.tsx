@@ -78,7 +78,7 @@ export const About = () => {
                   <img
                     src="/assets/staff/mavuma.png"
                     alt="Mr Lungisile George Mavuma"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}

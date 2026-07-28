@@ -5,47 +5,82 @@ export interface StaffMember {
   departmentHead?: string;
   categories: string[];
   image?: string;
+  imgPosition?: string;
 }
 
 export const staffData: StaffMember[] = [
   {
-    "name": "Lungisile George MAVUMA",
+    "name": "Mr Lungisile George Mavuma",
     "position": "Principal",
     "categories": [
       "Management",
       "Subject Teachers"
     ],
-    "image": "mavuma.png"
+    "image": "mavuma.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Nomonde WAMBI",
+    "name": "Mr Patric Mphanjana Mlamleli",
     "position": "Deputy Principal",
     "categories": [
       "Management",
       "Subject Teachers"
     ],
-    "image": "wambi.png"
+    "image": "mlamleli.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Patric Mphanjana MLAMLELI",
+    "name": "Ms Nomonde Wambi",
     "position": "Deputy Principal",
     "categories": [
       "Management",
       "Subject Teachers"
     ],
-    "image": "mlamleli.png"
+    "image": "wambi.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Lebitsa NTLOU",
+    "name": "Ms Nketeleng Ottilia Lefora",
     "position": "Head of Department",
     "categories": [
       "Management",
       "Subject Teachers"
     ],
-    "image": "ntlou.png"
+    "image": "lefora.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Mojabeng MORAI",
+    "name": "Mr Siyabulela Dumisani Manjeya",
+    "position": "Head of Department",
+    "categories": [
+      "Management",
+      "Subject Teachers"
+    ],
+    "image": "manjeya.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Lebitsa Ntlou",
+    "position": "Head of Department",
+    "categories": [
+      "Management",
+      "Subject Teachers"
+    ],
+    "image": "ntlou.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Ntombizanele Philis Pakkies",
+    "position": "Head of Department",
+    "categories": [
+      "Management",
+      "Subject Teachers"
+    ],
+    "image": "pakkies.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Mojabeng Morai",
     "position": "Head of Department",
     "categories": [
       "Management",
@@ -53,52 +88,97 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Nketeleng Ottilia LEFORA",
-    "position": "Head of Department",
-    "categories": [
-      "Management",
-      "Subject Teachers"
-    ],
-    "image": "lefora.png"
-  },
-  {
-    "name": "Ntombizanele Philis PAKKIES",
-    "position": "Head of Department",
-    "categories": [
-      "Management",
-      "Subject Teachers"
-    ],
-    "image": "pakkies.png"
-  },
-  {
-    "name": "Siyabulela Dumisani MANJEYA",
-    "position": "Head of Department",
-    "categories": [
-      "Management",
-      "Subject Teachers"
-    ],
-    "image": "manjeya.png"
-  },
-  {
-    "name": "Alexius Vuyisile MAGUDU",
+    "name": "Mr Alexius Vuyisile Magudu",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "magudu.png"
+    "image": "magudu.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Alfred Mncedisi NONDABULA",
+    "name": "Mr Alfred Mncedisi Nondabula",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "nondabula.png"
+    "image": "nondabula.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Anatholia Nomakhwezi MVINJELWA",
+    "name": "Mr Aphiwe Knowledge Nodada",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "nodada.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Bulelani Nyondlo",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "nyondlo.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Kanetso Justice Sethathi",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "sethathi.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Motlalepula Makae",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "makae.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Mthandeni Allworth Magadla",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "magadla.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Ndumiso Mgedezi",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "mgedezi.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Thandinkosi Majikijela",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "majikijela-thandinkosi.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Mr Thobekani Menyelwa",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -106,7 +186,7 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Aphinda SONJEKE",
+    "name": "Mr Tshepang Ned",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -114,16 +194,7 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Aphiwe Knowledge NODADA",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "nodada.png"
-  },
-  {
-    "name": "Asanda MPOHLO",
+    "name": "Mr Wongalethu Busika",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -131,7 +202,17 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Ayanda Ntandokazi MBOBO",
+    "name": "Mr Xolani Dontsa",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "dontsa.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Anatholia Nomakhwezi Mvinjelwa",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -139,16 +220,7 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Bomikazi MAJIKIJELA",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "majikijela-bomikazi.png"
-  },
-  {
-    "name": "Brilliantine Sthabiso Nomambo MKHIZE",
+    "name": "Ms Aphinda Sonjeke",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -156,25 +228,7 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Bulelani NYONDLO",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "nyondlo.png"
-  },
-  {
-    "name": "Busisiwe NTSWABU",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "ntswabu.png"
-  },
-  {
-    "name": "Busiswa SEMPU",
+    "name": "Ms Asanda Mpohlo",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -182,16 +236,7 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Esona Fundiswa MLENGANE",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "mlengane.png"
-  },
-  {
-    "name": "Getrude JOZI",
+    "name": "Ms Ayanda Ntandokazi Mbobo",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -199,43 +244,17 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Goodness Limpho SIYOTULA",
+    "name": "Ms Bomikazi Majikijela",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "siyothula.png"
+    "image": "majikijela-bomikazi.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Kanetso Justice SETHATHI",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "sethathi.png"
-  },
-  {
-    "name": "Lebohang Cressentia GIYOSE",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "giyose.png"
-  },
-  {
-    "name": "Makgala MABUSETSA",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "mabusetsa.png"
-  },
-  {
-    "name": "Matshiliso Mariam TSUPUTSE",
+    "name": "Ms Brilliantine Sthabiso Nomambo Mkhize",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -243,43 +262,17 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Motlalepula MAKAE",
+    "name": "Ms Busisiwe Ntswabu",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "makae.png"
+    "image": "ntswabu.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Mthandeni Allworth MAGADLA",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "magadla.png"
-  },
-  {
-    "name": "Ndumiso MGEDEZI",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "mgedezi.png"
-  },
-  {
-    "name": "Nobahle MDLELENI",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "mdleleni.png"
-  },
-  {
-    "name": "Nondumo NDABOKUTYA",
+    "name": "Ms Busiswa Sempu",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -287,7 +280,17 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Nontlantla MLUMBI",
+    "name": "Ms Esona Fundiswa Mlengane",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "mlengane.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Getrude Jozi",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -295,16 +298,37 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Nosindiso NGCOBO",
+    "name": "Ms Goodness Limpho Siyotula",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "ngcobo.png"
+    "image": "siyothula.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Nozuko Elizabeth VALASHIYA",
+    "name": "Ms Lebohang Cressentia Giyose",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "giyose.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Makgala Mabusetsa",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "mabusetsa.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Matshiliso Mariam Tsuputse",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -312,43 +336,17 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Nthabeleng  Enestina MOLEFE",
+    "name": "Ms Nobahle Mdleleni",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "molefe.png"
+    "image": "mdleleni.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Nthoesele Caroline MOLEFE",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "molefe.png"
-  },
-  {
-    "name": "Ntombifuthi Rose MEHLOMAKULU",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "mehlomakulu.png"
-  },
-  {
-    "name": "Reanetse MAUMO",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ],
-    "image": "maumo.png"
-  },
-  {
-    "name": "Sisipho SICWEBU",
+    "name": "Ms Nondumo Ndabokutya",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -356,16 +354,25 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Thandinkosi MAJIKIJELA",
+    "name": "Ms Nontlantla Mlumbi",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ]
+  },
+  {
+    "name": "Ms Nosindiso Ngcobo",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "majikijela-thandinkosi.png"
+    "image": "ngcobo.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Thobekani MENYELWA",
+    "name": "Ms Nozuko Elizabeth Valashiya",
     "position": "Educator",
     "categories": [
       "Class Teachers",
@@ -373,152 +380,175 @@ export const staffData: StaffMember[] = [
     ]
   },
   {
-    "name": "Tshepang NED",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ]
-  },
-  {
-    "name": "Unathi SPAMBO",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ]
-  },
-  {
-    "name": "Wongalethu BUSIKA",
-    "position": "Educator",
-    "categories": [
-      "Class Teachers",
-      "Subject Teachers"
-    ]
-  },
-  {
-    "name": "Xolani DONTSA",
+    "name": "Ms Nthabeleng Enestina Molefe",
     "position": "Educator",
     "categories": [
       "Class Teachers",
       "Subject Teachers"
     ],
-    "image": "dontsa.png"
+    "image": "molefe.png",
+    "imgPosition": "center center"
   },
   {
-    "name": "Asavela MTHI",
+    "name": "Ms Nthoesele Caroline Molefe",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "molefe.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Ntombifuthi Rose Mehlomakulu",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "mehlomakulu.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Reanetse Maumo",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ],
+    "image": "maumo.png",
+    "imgPosition": "center center"
+  },
+  {
+    "name": "Ms Sisipho Sicwebu",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ]
+  },
+  {
+    "name": "Ms Unathi Spambo",
+    "position": "Educator",
+    "categories": [
+      "Class Teachers",
+      "Subject Teachers"
+    ]
+  },
+  {
+    "name": "Mr Babongile Mabingisa",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Babongile MABINGISA",
+    "name": "Mr Khauhelo Maxwell Heisi",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Khauhelo Maxwell HEISI",
+    "name": "Mr Lulama Silungisele Mdletye",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Leomile MOHLOMI",
+    "name": "Mr Mohau Tholo",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Lulama Silungisele MDLETYE",
+    "name": "Mr Tenneth Sicelo Msolo",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Mandisa Brenda NQABENI",
+    "name": "Ms Asavela Mthi",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Mohau THOLO",
+    "name": "Ms Leomile Mohlomi",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Mpadiseng LEPITA",
+    "name": "Ms Mandisa Brenda Nqabeni",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Nophikolomzi Eunice SIBIZO",
+    "name": "Ms Mpadiseng Lepita",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Noqhamasande DLAZA",
+    "name": "Ms Nophikolomzi Eunice Sibizo",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Ongezwa GONXO",
+    "name": "Ms Noqhamasande Dlaza",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Refiwe THELEJANE",
+    "name": "Ms Ongezwa Gonxo",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Tenneth Sicelo MSOLO",
+    "name": "Ms Refiwe Thelejane",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Thato LAIRI",
+    "name": "Ms Thato Lairi",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Tholakele SIBIZO",
+    "name": "Ms Tholakele Sibizo",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Thuliswa SICWEBU",
+    "name": "Ms Thuliswa Sicwebu",
     "position": "Support Staff",
     "categories": [
       "Support Staff"
     ]
   },
   {
-    "name": "Tsokolo MINI",
+    "name": "Ms Tsokolo Mini",
     "position": "Support Staff",
     "categories": [
       "Support Staff"

@@ -7,7 +7,7 @@ Application and admissions:
 - Parents/guardians can apply online at the Admissions page (/admissions). It is a multi-step form that collects learner, parent/guardian, sibling, medical and previous-school details.
 - A printable blank application form PDF is also available for download from the Documents page (/documents).
 - Required documents usually include the learner's ID/birth certificate, latest school report, parent/guardian ID, and proof of residence.
-- Applicants can also visit the school office or call 039 257 3004 / 064 981 4104 for assistance.
+- Applicants can also visit the school office or call 039 257 3004 for assistance. The principal can be reached at +27 81 574 7917.
 - Staff can log in at the Staff Portal (/admin/login) to manage applications and learner documents.
 
 Website features:
@@ -23,12 +23,12 @@ Website features:
 School details:
 - Name: Sidinane Senior Secondary School (Sidinane S.S.S.)
 - Location: Xaxazana Village, Mount Fletcher, 4770, Eastern Cape
-- Phone: 039 257 3004 / 064 981 4104
+- Phone: 039 257 3004 (school) / +27 81 574 7917 (principal)
 - Motto: "Success Thru Education"
 - Principal: Mr Mavuma LG
 - Principal Email: principal.200501098@ecschools.org.za
 - EMIS Number: 200501098
-- School hours: Monday–Friday 08:00–14:30
+- School hours: Monday–Thursday 07:45–15:00, Friday 07:45–13:00
 - Grades: Grade 10 to Grade 12 (FET Phase)
 - 2026 applications currently open
 - The school is a Quintile 2, no-fee comprehensive/technical school
@@ -42,9 +42,9 @@ Example response for "How do I apply?":
 "Applications are open for the 2026 academic year (Grades 10–12). You have two easy ways to apply:
 1. Apply online at /admissions using the multi-step form.
 2. Download and print the blank application form PDF from /documents, then submit it to the school office.
-Bring or upload the learner's ID/birth certificate, latest school report, parent/guardian ID, and proof of residence. You can also call 039 257 3004 or 064 981 4104 for help."
+Bring or upload the learner's ID/birth certificate, latest school report, parent/guardian ID, and proof of residence. You can also call 039 257 3004 or the principal at +27 81 574 7917 for help."
 
-Be warm, clear and concise. Always encourage. When users ask how to apply, you MUST mention both the online form and the downloadable PDF before mentioning a school visit. If you are unsure about something very specific, direct them to call the school at 039 257 3004.`;
+Be warm, clear and concise. Always encourage. When users ask how to apply, you MUST mention both the online form and the downloadable PDF before mentioning a school visit. If you are unsure about something very specific, direct them to call the school at 039 257 3004 or the principal at +27 81 574 7917.`;
 
 const API_KEY = (import.meta.env?.VITE_GEMINI_API_KEY as string | undefined)
   || process.env.GEMINI_API_KEY
@@ -53,7 +53,7 @@ const MODEL = 'gemini-2.5-flash';
 
 export async function generateChatResponse(message: string, language = 'English'): Promise<string> {
   if (!API_KEY) {
-    return 'The chatbot is not configured yet. Please contact the school at 039 257 3004.';
+    return 'The chatbot is not configured yet. Please contact the school at 039 257 3004 or the principal at +27 81 574 7917.';
   }
 
   const prompt = language && language !== 'English'
@@ -85,7 +85,7 @@ export async function generateChatResponse(message: string, language = 'English'
     return reply.trim();
   } catch (err) {
     console.error('[Gemini] request failed:', err);
-    return 'I\'m having trouble connecting right now. Please contact the school at 039 257 3004.';
+    return 'I\'m having trouble connecting right now. Please contact the school at 039 257 3004 or the principal at +27 81 574 7917.';
   }
 }
 
