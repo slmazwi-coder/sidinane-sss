@@ -75,11 +75,16 @@ export const About = () => {
             <div className="grid grid-cols-1 md:grid-cols-3">
               <div className="flex flex-col items-center justify-center bg-school-blue p-8 md:p-10">
                 <div className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 shadow-xl mb-5" style={{ borderColor: '#5BC0EB' }}>
-                  <div className="w-full h-full flex items-center justify-center bg-[#061530]">
-                    <span className="text-4xl font-bold text-white/60">LG</span>
-                  </div>
+                  <img
+                    src="/assets/staff/mavuma.png"
+                    alt="Mr Lungisile George Mavuma"
+                    className="w-full h-full object-cover object-top"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
                 </div>
-                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr Mavuma LG</h3>
+                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr Lungisile George Mavuma</h3>
                 <p className="text-sm font-semibold mt-1 text-center" style={{ color: '#5BC0EB' }}>Principal</p>
                 <div className="w-10 h-0.5 mt-4 rounded-full opacity-60" style={{ backgroundColor: '#5BC0EB' }} />
               </div>
