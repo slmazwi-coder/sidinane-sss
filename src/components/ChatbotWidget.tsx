@@ -175,7 +175,7 @@ export function ChatbotWidget(props: { defaultOpen?: boolean }) {
         {
           id: uid(),
           role: 'bot',
-          text: 'Something went wrong. Please contact the school at 039 257 3004.',
+          text: 'Something went wrong. Please contact the school at 039 257 3004 or the principal at +27 81 574 7917.',
           createdAt: Date.now(),
         },
       ]);
