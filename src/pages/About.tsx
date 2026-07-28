@@ -77,14 +77,14 @@ export const About = () => {
                 <div className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 shadow-xl mb-5" style={{ borderColor: '#5BC0EB' }}>
                   <img
                     src="/assets/staff/mavuma.png"
-                    alt="Mr Lungisile George Mavuma"
+                    alt="Mr L.G. Mavuma"
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}
                   />
                 </div>
-                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr Lungisile George Mavuma</h3>
+                <h3 className="text-lg font-bold text-white text-center leading-tight">Mr L.G. Mavuma</h3>
                 <p className="text-sm font-semibold mt-1 text-center" style={{ color: '#5BC0EB' }}>Principal</p>
                 <div className="w-10 h-0.5 mt-4 rounded-full opacity-60" style={{ backgroundColor: '#5BC0EB' }} />
               </div>

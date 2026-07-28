@@ -18,12 +18,24 @@ const getRoleLabel = (member: StaffMember, activeCategory: string) => {
     return member.position;
   }
   if (activeCategory === 'Class Teachers') {
-    return 'Class Teacher';
+    return member.classTeacherFor
+      ? `Class Teacher — Grade ${member.classTeacherFor}`
+      : 'Class Teacher';
   }
   if (activeCategory === 'Subject Teachers') {
     return member.subject || 'Subject Teacher';
   }
   return member.position;
+};
+
+const classOrder = (cls?: string): number => {
+  if (!cls) return 9999;
+  const grade = parseInt(cls, 10) || 0;
+  const base = cls.replace(/^\d+/, '');
+  const letter = base[0] ?? 'Z';
+  const num = base.length > 1 ? parseInt(base.slice(1), 10) || 0 : 0;
+  const letterRank = letter.toUpperCase().charCodeAt(0) - 'A'.charCodeAt(0);
+  return grade * 100 + letterRank * 10 + num;
 };
 
 const StaffCard = ({
@@ -89,6 +101,12 @@ export const Staff = () => {
     const list = staffData.filter((m) => m.categories.includes(activeCategory));
     if (activeCategory === 'Management') {
       return [...list].sort((a, b) => managementRank(a) - managementRank(b) || a.name.localeCompare(b.name));
+    }
+    if (activeCategory === 'Class Teachers') {
+      return [...list].sort((a, b) => classOrder(a.classTeacherFor) - classOrder(b.classTeacherFor) || a.name.localeCompare(b.name));
+    }
+    if (activeCategory === 'Support Staff') {
+      return [...list].sort((a, b) => (a.supportOrder ?? 99) - (b.supportOrder ?? 99) || a.name.localeCompare(b.name));
     }
     if (activeCategory === 'Subject Teachers') {
       return [...list].sort((a, b) => {

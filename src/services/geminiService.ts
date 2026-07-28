@@ -25,7 +25,7 @@ School details:
 - Location: Xaxazana Village, Mount Fletcher, 4770, Eastern Cape
 - Phone: 039 257 3004 (school) / +27 81 574 7917 (principal)
 - Motto: "Success Thru Education"
-- Principal: Mr Mavuma LG
+- Principal: Mr L.G. Mavuma
 - Principal Email: principal.200501098@ecschools.org.za
 - EMIS Number: 200501098
 - School hours: Monday–Thursday 07:45–15:00, Friday 07:45–13:00
