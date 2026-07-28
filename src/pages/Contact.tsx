@@ -38,15 +38,16 @@ export const Contact = () => {
                 <div className="flex items-start gap-3 text-gray-700">
                   <Phone className="shrink-0 mt-0.5 text-school-blue" size={20} />
                   <div>
-                    <p className="font-semibold">Cell</p>
-                    <p className="text-sm text-gray-500">064 981 4104</p>
+                    <p className="font-semibold">Principal</p>
+                    <p className="text-sm text-gray-500">+27 81 574 7917</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 text-gray-700">
                   <Clock className="shrink-0 mt-0.5 text-school-blue" size={20} />
                   <div>
                     <p className="font-semibold">School Hours</p>
-                    <p className="text-sm text-gray-500">Monday – Friday: 08:00 – 14:30</p>
+                    <p className="text-sm text-gray-500">Monday – Thursday: 07:45 – 15:00</p>
+                    <p className="text-sm text-gray-500">Friday: 07:45 – 13:00</p>
                     <p className="text-sm text-gray-500">Closed on weekends and public holidays</p>
                   </div>
                 </div>

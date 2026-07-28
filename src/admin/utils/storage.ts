@@ -310,8 +310,8 @@ const defaultContact: ContactInfo = {
   address: 'Xaxazana Village, Mount Fletcher, 4770, Eastern Cape',
   phone: '039 257 3004',
   email: 'sidinane.sss@edu.ecprov.gov.za',
-  monThu: '08:00 - 14:30',
-  friday: '08:00 - 14:30',
+  monThu: '07:45 - 15:00',
+  friday: '07:45 - 13:00',
   weekend: 'Closed',
 };
 export const getContact = () => getObject<ContactInfo>('admin_contact', defaultContact);

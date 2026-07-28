@@ -37,7 +37,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={16} className="shrink-0" />
-                <span>064 981 4104</span>
+                <span>+27 81 574 7917 (Principal)</span>
               </li>
             </ul>
           </div>
@@ -46,7 +46,8 @@ export const Footer = () => {
           <div>
             <h4 className="text-sm font-bold mb-4 border-b border-white/20 pb-2 uppercase tracking-wide">School Hours</h4>
             <ul className="space-y-2 text-white/80 text-sm">
-              <li className="flex justify-between gap-4"><span>Mon – Fri</span><span className="font-medium">08:00 – 14:30</span></li>
+              <li className="flex justify-between gap-4"><span>Mon – Thu</span><span className="font-medium">07:45 – 15:00</span></li>
+              <li className="flex justify-between gap-4"><span>Fri</span><span className="font-medium">07:45 – 13:00</span></li>
               <li className="flex justify-between gap-4"><span>Sat – Sun</span><span className="font-medium">Closed</span></li>
             </ul>
             <div className="mt-4">
