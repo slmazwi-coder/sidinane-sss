@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - master
+      - devin/1778802314-build-sidinane-website
   workflow_dispatch: # Allows manual trigger from the Actions tab
 
 jobs:
